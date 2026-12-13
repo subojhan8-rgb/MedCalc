@@ -14,7 +14,7 @@ self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=
 self.addEventListener("fetch",event=>{
  const url=new URL(event.request.url)
  if(event.request.method!=="GET"||!url.href.startsWith(self.registration.scope)) return
- const path="./"+url.href.slice(self.registration.scope.length).split("?")[0]
+ const path="./"+url.href.slice(self.registration.scope.length).split(/[?#]/)[0]
  const file=path==="./"?"./index.html":path
  if(urls.includes(file)) event.respondWith(caches.open(version).then(cache=>cache.match(file)).then(response=>response||fetch(event.request)))
 })

@@ -1,5 +1,7 @@
 name: MedicinGuiden
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,6 +12,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,3 +40,21 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Kontrollera offentlig webbplats utan inloggning
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          set -eu
+          for i in {1..18}; do
+            if curl -fsS --max-time 15 "${URL}?release=${GITHUB_SHA}" -o homepage.html &&
+              grep -q 'MedicinGuiden' homepage.html &&
+              grep -q 'assets/index-' homepage.html; then
+              asset=$(grep -oE 'assets/index-[a-zA-Z0-9_-]+\.js' homepage.html | head -1)
+              curl -fsS --max-time 20 "${URL}${asset}" -o app.js
+              grep -q 'curb-65' app.js
+              echo "Offentlig HTML och JavaScript verifierade på ${URL}"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
