@@ -59,10 +59,21 @@ jobs:
           trap 'echo "::error::Android-test avbröts på rad $LINENO"' ERR
           if [ ! -w /dev/kvm ]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
           IMAGE='system-images;android-35;google_apis;x86_64'
-          sdkmanager "emulator" "$IMAGE" > /dev/null
-          echo no | avdmanager create avd --name testapp --package "$IMAGE" --device pixel_6
-          "$ANDROID_HOME/emulator/emulator" -avd testapp -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -no-metrics > emulator.log 2>&1 &
+          SDKMANAGER=$(find -L "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
+          test -x "$SDKMANAGER"
+          export PATH="$(dirname "$SDKMANAGER"):$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager "emulator" "$IMAGE" > sdk-install.log 2>&1 || {
+            tail -8 sdk-install.log | sed 's/^/::error::/'
+            exit 1
+          }
+          echo no | avdmanager create avd --name testapp --package "$IMAGE" --device pixel_6 > avd.log 2>&1 || {
+            tail -8 avd.log | sed 's/^/::error::/'
+            exit 1
+          }
+          "$ANDROID_HOME/emulator/emulator" -avd testapp -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader > emulator.log 2>&1 &
           trap 'adb emu kill || true' EXIT
+          sleep 4
+          kill -0 "$!" || { tail emulator.log | sed 's/^/::error::/'; exit 1; }
           timeout 160 adb wait-for-device || { tail emulator.log | sed 's/^/::error::/'; exit 1; }
           timeout 160 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
           adb shell input keyevent 82

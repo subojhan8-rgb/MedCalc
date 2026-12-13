@@ -6,7 +6,7 @@ MedicinGuiden är ett svenskt utbildningsprojekt för fiktiva övningsfall. **An
 
 ## Installera på telefonen
 
-Det går att använda appen utan konto, terminal eller betalning.
+Det går att använda appen utan konto, terminal eller betalning. På datorn kan du öppna [installationsguiden med QR-kod (PDF)](docs/MedicinGuiden-installation.pdf) och skanna koden med mobilkameran.
 
 1. Öppna [installationssidan](https://subojhan8-rgb.github.io/MedCalc/#/app) i telefonens egen webbläsare.
 2. **På iPhone och iPad** använder du Safari. Tryck på Dela, välj Lägg till på hemskärmen och aktivera Öppna som webbapp om alternativet visas. Tryck på Lägg till.
@@ -61,7 +61,7 @@ Playwright använder systemets Chromium i molnmiljön. På en dator som saknar C
 
 ## Android och iOS
 
-[Arbetsflödet Mobilappar](https://github.com/subojhan8-rgb/MedCalc/actions/workflows/mobile.yml) genererar plattformsprojekt från den låsta Capacitor-versionen. Öppna en grön körning för att hitta dess **Artifacts**. GitHub kräver inloggning för dessa tillfälliga testfiler. Använd webbappen för installation utan konto.
+[Arbetsflödet Mobilappar](https://github.com/subojhan8-rgb/MedCalc/actions/workflows/mobile.yml) genererar plattformsprojekt från den låsta Capacitor-versionen. Öppna en grön körning för att hitta dess **Artifacts**. GitHub kräver inloggning för dessa tillfälliga testfiler. Använd webbappen för installation utan konto. Efter bygget provas start på en virtuell Android-telefon och i en iPhone-simulator. Arbetsflödet sparar skärmbilder och söker efter appens färger i startvyn för att upptäcka till exempel en vit skärm. Detta enkla starttest täcker inte hela appen.
 
 - Androidprojektet skapas med `npm run mobile:android`. JDK 21, Android SDK 36 och Gradle-wrappern används för APK. Testpaketet har en testsignatur som kan bytas mellan byggen. Det är ingen uppdateringsbar butiksversion.
 - iOS-projektet skapas med `npm run mobile:ios`. Xcode på Mac krävs för att bygga det. Simulatorpaketet fungerar bara i simulator. Installation av den fristående webbappen i Safari fungerar utan Xcode.
