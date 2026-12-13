@@ -88,7 +88,7 @@ for(const t of tools){
 }
 })
 test("Riskklasser på båda sidor om poänggränser",()=>{
-for(const [id,lo,mid] of [["curb-65",1,2],["wells-dvt",0,2],["heart",3,6],["grace",108,140]] as const){
+for(const [id,lo,mid] of [["crb-65",0,2],["curb-65",1,2],["wells-dvt",0,2],["heart",3,6],["grace",108,140]] as const){
  const t=byId(id)!
  let totals=new Map<number,number[]>()
  totals.set(0,[])

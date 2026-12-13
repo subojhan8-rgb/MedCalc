@@ -32,6 +32,8 @@ jobs:
         with:
           path: dist
   publish:
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
     needs: verify
     environment:
       name: github-pages
@@ -58,3 +60,21 @@ jobs:
             sleep 10
           done
           exit 1
+  public-test:
+    needs: publish
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Testa startsida, direktlänk och BMI i tom Chrome-profil
+        run: node scripts/live.mjs
+        env:
+          PUBLIC_URL: ${{ needs.publish.outputs.url }}

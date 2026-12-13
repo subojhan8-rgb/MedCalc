@@ -59,3 +59,4 @@ export function score(id:string,title:string,specialty:number,desc:string,keywor
  }}
 }
 export const vital=(line:number):Source=>["VitalDB · teknisk jämförelse · bed17b9","https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L"+line]
+export const caliper=(id:string):Source=>["Caliper · teknisk jämförelse · cff87f5","https://github.com/NahButch/caliper-mcp/blob/cff87f56bb272bbca0316c9007d0c03ee3e0f4a3/src/scores/"+id+".rs"]

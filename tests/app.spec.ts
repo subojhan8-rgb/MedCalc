@@ -116,7 +116,7 @@ for(const path of ["","curb-65","kriterier","blodgas","alla"])test("Automatisk t
  await page.goto("/#/"+path)
  await page.waitForSelector("h1")
  for(const dark of [false,true]){
- if(dark)await page.getByLabel("Mörkt läge").click()
+ if(dark){await page.getByLabel("Mörkt läge").click();await expect(page.locator("html")).toHaveClass("dark")}
  const scan=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze()
  expect(scan.violations.map(v=>[v.id,v.nodes.slice(0,3).map(n=>n.target+" "+n.failureSummary)])).toEqual([])
  }

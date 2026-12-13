@@ -5,7 +5,7 @@
 .dark{color-scheme:dark;--ink:#e7f2ff;--sub:#b1c3d6;--brand:#55e3d3;--teal:#5de4d8;--paper:#15273d;--bg:#0e1c2d;--soft:#123e43;--line:#31465a;--border:#8296ab;--a:#103639;--b:#102334;--c:#142e50}
 body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 Inter,system-ui,sans-serif}
 button,a,select,summary{cursor:pointer}button:disabled{opacity:.55;cursor:default}
-button,a,select{transition:background .16s,color .16s,border-color .16s}*:focus-visible{outline:3px solid #1485cf;outline-offset:3px}
+button,a,select{transition:border-color .16s}*:focus-visible{outline:3px solid #1485cf;outline-offset:3px}
 main:focus{outline:none}svg{flex-shrink:0}b,.teal{color:var(--brand);font-weight:inherit}
 .wrap{width:min(1160px,90%);margin:auto}
 .skip{position:absolute;left:1rem;top:-150px;background:var(--ink);color:var(--paper);padding:10px;z-index:20}.skip:focus{top:12px}

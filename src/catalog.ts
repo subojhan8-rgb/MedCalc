@@ -1,10 +1,11 @@
+import {additional} from "./medical/additional"
 import {scales} from "./medical/scales"
 import {specialties,type Tool} from "./medical/model"
 import {formulas} from "./medical/formulas"
 import {scores} from "./medical/scores"
 import {critical} from "./medical/critical"
 import {blood} from "./medical/blood"
-export const tools=[...scales,...scores,...critical,...blood,...formulas].sort((a,b)=>a.title.localeCompare(b.title,"sv"))
+export const tools=[...additional,...scales,...scores,...critical,...blood,...formulas].sort((a,b)=>a.title.localeCompare(b.title,"sv"))
 export const byId=(id:string)=>tools.find(t=>t.id===id)
 export function list(ids:string[]){return ids.map(byId).filter((t):t is Tool=>!!t)}
 export const popular=list(["cha2ds2-vasc","curb-65","ckd-epi","gcs","wells-le","bmi"])
