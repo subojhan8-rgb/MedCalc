@@ -52,6 +52,32 @@ jobs:
             MedicinGuiden-test.apk
             SHA256.txt
           if-no-files-found: error
+      - name: Installera och öppna på Android 15
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::Android-test avbröts på rad $LINENO"' ERR
+          if [ ! -w /dev/kvm ]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          IMAGE='system-images;android-35;google_apis;x86_64'
+          sdkmanager "emulator" "$IMAGE" > /dev/null
+          echo no | avdmanager create avd --name testapp --package "$IMAGE" --device pixel_6
+          "$ANDROID_HOME/emulator/emulator" -avd testapp -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -no-metrics > emulator.log 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 160 adb wait-for-device || { tail emulator.log | sed 's/^/::error::/'; exit 1; }
+          timeout 160 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent 82
+          adb install MedicinGuiden-test.apk
+          adb shell am start -W -n se.medicinguiden.app/.MainActivity
+          sleep 12
+          adb shell pidof se.medicinguiden.app
+          adb exec-out screencap -p > Android.png
+          node scripts/check-screen.mjs Android.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-startvy
+          path: Android.png
+          if-no-files-found: ignore
   iOS:
     runs-on: macos-15
     timeout-minutes: 18
@@ -79,3 +105,22 @@ jobs:
           name: MedicinGuiden-iOS-simulator
           path: MedicinGuiden-simulator.zip
           if-no-files-found: error
+      - name: Installera och öppna i iPhone-simulator
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::iOS-test avbröts på rad $LINENO"' ERR
+          DEVICE=$(xcrun simctl list devices available --json | jq -er '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl bootstatus "$DEVICE" -b
+          trap 'xcrun simctl shutdown "$DEVICE" || true' EXIT
+          xcrun simctl install "$DEVICE" ios/build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$DEVICE" se.medicinguiden.app
+          sleep 12
+          xcrun simctl io "$DEVICE" screenshot iPhone.png
+          node scripts/check-screen.mjs iPhone.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iPhone-startvy
+          path: iPhone.png
+          if-no-files-found: ignore

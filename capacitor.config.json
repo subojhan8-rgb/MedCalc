@@ -1,8 +1,12 @@
 {
- "appId":"se.medicinguiden.app",
- "appName":"MedicinGuiden",
- "webDir":"dist",
- "loggingBehavior":"none",
- "android":{"allowMixedContent":false,"webContentsDebuggingEnabled":false,"adjustMarginsForEdgeToEdge":"auto"},
- "ios":{"contentInset":"never","webContentsDebuggingEnabled":false}
+  "appId": "se.medicinguiden.app",
+  "appName": "MedicinGuiden",
+  "webDir": "dist",
+  "loggingBehavior": "none",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "ios": { "contentInset": "never", "webContentsDebuggingEnabled": false }
 }
