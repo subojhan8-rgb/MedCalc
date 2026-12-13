@@ -9,7 +9,9 @@ for(const width of [390,1280])test("Samtliga verktyg, "+width+" px",async({page,
  const requests:string[]=[]
  page.on("pageerror",err=>{throw err})
  await page.goto("/")
- await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+ await page.waitForSelector("h1")
+ await page.evaluate(()=>document.fonts.ready.then(()=>true))
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener("controllerchange",()=>resolve(),{once:true}))})
  page.on('request',req=>requests.push(req.method()+" "+req.url()))
  for(const t of tools){
  await page.goto("/#/"+t.id)
@@ -36,6 +38,8 @@ for(const width of [390,1280])test("Samtliga verktyg, "+width+" px",async({page,
 })
 test("Sök, favoriter, tema, filter, historik, omladdning och offline",async({page,context})=>{
  await page.goto("/")
+ await page.waitForSelector("h1")
+ await page.evaluate(()=>document.fonts.ready.then(()=>true))
  await expect(page.getByRole("combobox")).toBeVisible()
  await page.keyboard.press("/")
  await expect(page.getByRole("combobox")).toBeFocused()
@@ -58,7 +62,7 @@ test("Sök, favoriter, tema, filter, historik, omladdning och offline",async({pa
  await page.locator("article h3").click()
  await page.reload()
  await expect(page.locator("h1")).toContainText("CHA₂DS₂")
- await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener("controllerchange",()=>resolve(),{once:true}))})
  await context.setOffline(true)
  await page.reload()
  await expect(page.locator("h1")).toContainText("CHA₂DS₂")
@@ -97,6 +101,8 @@ test("Enhetsbyte, integritet och utskrift",async({page,context})=>{
 test("Meny på liten skärm och kriterier",async({page})=>{
  await page.setViewportSize({width:320,height:710})
  await page.goto("/")
+ await page.waitForSelector("h1")
+ await page.evaluate(()=>document.fonts.ready.then(()=>true))
  await page.getByRole("button",{name:"Meny"}).click()
  await page.locator("nav").getByText("Diagnostiska kriterier").click()
  await page.locator("h3").filter({hasText:"Sepsis-3"}).click()
