@@ -112,12 +112,59 @@ test("Meny på liten skärm och kriterier",async({page})=>{
  await page.getByRole("button",{name:"Nej",exact:true}).last().click()
  await expect(page.locator(".summary")).toContainText("1 av 2")
 })
-for(const path of ["","curb-65","kriterier","blodgas","alla"])test("Automatisk tillgänglighet "+path,async({page})=>{
+for(const path of ["","curb-65","kriterier","blodgas","alla","app"])test("Automatisk tillgänglighet "+path,async({page})=>{
  await page.goto("/#/"+path)
  await page.waitForSelector("h1")
  for(const dark of [false,true]){
  if(dark){await page.getByLabel("Mörkt läge").click();await expect(page.locator("html")).toHaveClass("dark")}
  const scan=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze()
  expect(scan.violations.map(v=>[v.id,v.nodes.slice(0,3).map(n=>n.target+" "+n.failureSummary)])).toEqual([])
+ }
+})
+test("Installationssida, appmanifest och snabbkommandon",async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.goto("/")
+ await page.locator(".getApp a").click()
+ await expect(page.getByRole("heading",{name:"Installera appen"})).toBeVisible()
+ await expect(page.getByText("iPhone och iPad",{exact:true})).toBeVisible()
+ await expect(page.getByRole("heading",{name:"Android"})).toBeVisible()
+ await expect(page.locator(".notice")).toContainText("tillgängliga offline här")
+ const cdp=await page.context().newCDPSession(page)
+ const {data,errors}=await cdp.send("Page.getAppManifest")
+ expect(errors.filter(e=>e.critical)).toHaveLength(0)
+ const manifest=JSON.parse(data!)
+ expect(manifest.display).toEqual("standalone")
+ expect(manifest.start_url).toBe("./")
+ for(const icon of manifest.icons){
+ const size=await page.evaluate(async src=>{const img=new Image();img.src=src;await img.decode();return img.naturalWidth+"x"+img.naturalHeight},icon.src)
+ expect(size).toBe(icon.sizes)
+ }
+ for(const shortcut of manifest.shortcuts){
+ await page.goto(shortcut.url)
+ await expect(page.locator("main h1")).not.toHaveText("Sidan saknas")
+ }
+})
+test("Installationsdialog i webbläsare med stöd för förfrågan",async({page})=>{
+ await page.goto("/#/app")
+ await page.waitForSelector(".installPage")
+ await page.evaluate(()=>{
+ const event=Object.assign(new Event("beforeinstallprompt",{cancelable:true}),{
+ prompt:async()=>document.body.dataset.prompt="requested",userChoice:Promise.resolve({outcome:"accepted"})})
+ window.dispatchEvent(event)
+ })
+ await page.getByText("Installera MedicinGuiden",{exact:true}).click()
+ await expect(page.locator("body")).toHaveAttribute("data-prompt","requested")
+ await expect(page.locator(".introApp")).toContainText("är installerad")
+})
+test("Fristående appvy och navigering vid telefonbredd",async({page})=>{
+ await page.setViewportSize({width:375,height:810})
+ await page.addInitScript(()=>Object.defineProperty(navigator,"standalone",{value:true}))
+ await page.goto("/")
+ await expect(page.locator(".getApp a")).toHaveCount(0)
+ const bar=page.getByRole("navigation",{name:"Appmeny"})
+ await expect(bar).toBeVisible()
+ for(const name of ["Verktyg","Favoriter","Senaste","Start"]){
+ await bar.getByText(name,{exact:true}).click()
+ await expect(bar.getByText(name,{exact:true})).toHaveAttribute("aria-current","page")
  }
 })

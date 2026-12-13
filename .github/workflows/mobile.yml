@@ -1,0 +1,81 @@
+name: Mobilappar
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "scripts/*mjs"
+      - "index.html"
+      - "capacitor.config.json"
+      - "package*.json"
+      - ".github/workflows/mobile.yml"
+permissions:
+  contents: read
+jobs:
+  Android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci && npm test && npm run mobile:android
+      - name: Bygg och verifiera APK
+        working-directory: android
+        run: |
+          set -eo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug 2>&1 | tee build.log || {
+            grep -iE '(^>|error:|failed for task|could not)' build.log | tail -10 | sed 's/^/::error::/'
+            exit 1
+          }
+          cp app/build/outputs/apk/debug/app-debug.apk ../MedicinGuiden-test.apk
+          SIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          "$SIGNER" verify --verbose ../MedicinGuiden-test.apk
+          unzip -p ../MedicinGuiden-test.apk assets/public/index.html | grep -q 'MedicinGuiden'
+          cd ..
+          sha256sum MedicinGuiden-test.apk > SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MedicinGuiden-Android
+          path: |
+            MedicinGuiden-test.apk
+            SHA256.txt
+          if-no-files-found: error
+  iOS:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm test && npm run mobile:ios
+      - name: Bygg för iOS-simulator
+        run: |
+          set -eo pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ios-build.log || {
+            grep -iE 'error:|failed|not found' ios-build.log | tail -10 | sed 's/^/::error::/'
+            exit 1
+          }
+          APP=ios/build/Build/Products/Debug-iphonesimulator/App.app
+          grep -q 'MedicinGuiden' "$APP/public/index.html"
+          ditto -c -k --keepParent "$APP" MedicinGuiden-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MedicinGuiden-iOS-simulator
+          path: MedicinGuiden-simulator.zip
+          if-no-files-found: error

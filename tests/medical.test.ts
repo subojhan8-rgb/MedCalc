@@ -102,3 +102,7 @@ for(const [id,lo,mid] of [["crb-65",0,2],["curb-65",1,2],["wells-dvt",0,2],["hea
  for(const [x,v] of totals)assert.equal(t.calc(...v).tone,x<=lo?"green":x<=mid?"yellow":"red")
 }
 })
+test("Alla GFR-stadier precis under, vid och över gränserna",()=>{
+ const stages=["G5","G4","G3b","G3a","G2","G1"]
+ ;[15,30,45,60,90].forEach((x,i)=>assert.deepEqual([x-.001,x,x+.001].map(g=>byId("ckd")!.calc(g).value),[stages[i],stages[i+1],stages[i+1]]))
+})

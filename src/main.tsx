@@ -1,3 +1,5 @@
+import {InstallLink, InstallScreen, AppNav} from "./Install"
+import {native,installed} from "./platform"
 import {createRoot} from "react-dom/client"
 import {useEffect,useState,useRef} from "react"
 import {ArrowRight,ChevronDown,Search,Star,History,Moon,Sun,Menu,X,TrendingUp,Shapes,ClipboardList,HeartPulse,FlaskConical,ArrowUpAZ,Clock3,ShieldCheck} from "lucide-react"
@@ -8,7 +10,7 @@ import {Detail} from "./Detail"
 import "./style.css"
 
 const homeTitle="MedicinGuiden – Medicinska kalkylatorer och kliniska kriterier"
-const routes:Record<string,string>={alla:"Alla kalkylatorer A–Ö",kriterier:"Diagnostiska kriterier",specialiteter:"Medicinska specialiteter",favoriter:"Mina favoriter",senaste:"Senast använda",lab:"Laboratorieberäkningar",nya:"Nyligen uppdaterade verktyg",om:"Om MedicinGuiden"}
+const routes:Record<string,string>={app:"Installera appen",alla:"Alla kalkylatorer A–Ö",kriterier:"Diagnostiska kriterier",specialiteter:"Medicinska specialiteter",favoriter:"Mina favoriter",senaste:"Senast använda",lab:"Laboratorieberäkningar",nya:"Nyligen uppdaterade verktyg",om:"Om MedicinGuiden"}
 function current(){return location.hash.slice(2)}
 function read(key:string):string[]{try{const arr=JSON.parse(localStorage.getItem(key)??"[]");return Array.isArray(arr)?arr.filter(x=>byId(x)):[]}catch{return []}}
 function save(key:string,ids:string[]){try{localStorage.setItem(key,JSON.stringify(ids))}catch{/* Session only */}}
@@ -38,7 +40,7 @@ function App(){
  const pool=route==="kriterier"?tools.filter(t=>t.criteria):route==="favoriter"?list(fav):route==="senaste"?list(recent):route==="lab"?tools.filter(t=>t.lab):route==="nya"?tools:spec>=0?tools.filter(t=>t.specialty===spec):tools
  const mobile=menu==="mobile"
  const clear=()=>{save("mg-history",[]);view([])}
- return <div onClick={e=>{if(!(e.target as Element).closest("header button"))setMenu("")}}>
+ return <div className={installed?"installed":""} onClick={e=>{if(!(e.target as Element).closest("header button"))setMenu("")}}>
  <a href="#main" className="skip" onClick={e=>{e.preventDefault();document.querySelector("main")?.focus()}}>Till innehållet</a>
  <header><div className="wrap flex items-center justify-between">
  <Brand/>
@@ -48,7 +50,7 @@ function App(){
  {(menu==="tools"||mobile)&&<div className="dropdown">{["alla","lab","nya","senaste"].map(id=><a key={id} href={"#/"+id}>{routes[id]}</a>)}</div>}</div>
  <a href="#/kriterier" className={route==="kriterier"?"active":""}>Diagnostiska kriterier</a>
  <a href="#/specialiteter" className={route==="specialiteter"?"active":""}>Specialiteter</a>
- {mobile&&<a href="#/om">Om MedicinGuiden</a>}
+ {mobile&&!installed&&<a href="#/app">Installera appen</a>}{mobile&&<a href="#/om">Om MedicinGuiden</a>}
  </nav>
  <div className="actions flex items-center"><a href="#/favoriter" aria-label="Mina favoriter"><Star size={20}/><span>Favoriter</span></a><button className="icon" aria-label={dark?"Ljust läge":"Mörkt läge"} onClick={()=>theme(!dark)}>{dark?<Sun/>:<Moon/>}</button><button className="hamburger icon" onClick={()=>setMenu(mobile?"":"mobile")} aria-expanded={mobile} aria-label="Meny">{mobile?<X/>:<Menu/>}</button></div>
  </div></header>
@@ -64,14 +66,14 @@ function App(){
  </div></div></>:<div className="wrap library sub">
  <div className="crumb"><a href="#/">Start</a><span>/</span>{tool&&<><a href={"#/specialitet/"+tool.specialty}>{specialties[tool.specialty]}</a><span>/</span></>}{title??"Sidan saknas"}</div>
  {tool?<Detail t={tool} favorite={favorite(tool)}/>:<><h1>{title??"Sidan saknas"}</h1>
- {route==="specialiteter"?<Specialties/>:route==="om"?<About/>:title&&<>
+ {route==="specialiteter"?<Specialties/>:route==="om"?<About/>:route==="app"?<InstallScreen/>:title&&<>
  {route==="kriterier"&&<p className="intro">Diagnostiska kriterier och screeningverktyg visas med sin användningstyp. Ett positivt screeningresultat fastställer ingen diagnos.</p>}
  {route==="senaste"&&recent.length>0&&<button className="link mb-4" onClick={clear}>Rensa historik</button>}
  {route==="nya"&&<p className="intro">Samtliga verktyg i första utgåvan uppdaterades 13 december 2026.</p>}
  <Listing pool={pool} favorite={favorite}/></>}
  </>}
  </div>}
- </main>
+ </main><AppNav route={route}/>
  <footer><div className="wrap"><Brand/><p>Endast för utbildning med fiktiva fall. Saknar oberoende medicinsk granskning.</p><a className="link" href="#/om">Om guiden och integritet</a></div></footer>
  </div>
 }
@@ -92,7 +94,7 @@ function Hero(){
  if(["ArrowDown","ArrowUp"].includes(e.key)&&found.length){e.preventDefault();show(true);pick((idx+(e.key==="ArrowDown"?1:-1)+found.length)%found.length)}
  }}/>{q?<button aria-label="Rensa sökning" className="icon" onClick={()=>{set("");input.current?.focus()}}><X size={20}/></button>:<kbd>/</kbd>}</div>
  <div id="matches" role="listbox" aria-label="Sökresultat" className="matches" hidden={!visible}>{found.length?found.map((t,i)=><a href={"#/"+t.id} role="option" aria-selected={idx===i} id={"match-"+i} key={t.id} onMouseMove={()=>pick(i)}><SymbolBox s={t.specialty} id={t.id}/><strong>{t.title}</strong><small>{specialties[t.specialty]}</small></a>):<div role="option" aria-selected="false" className="p-5">Ingen träff. Prova ett annat sökord.</div>}</div>
- </div></div></div>
+ </div><InstallLink/></div></div>
 }
 type Cards={favorite:(t:Tool)=>React.ReactNode}
 function Grid({items,favorite,empty}:Cards&{items:Tool[],empty?:string}){
@@ -115,7 +117,7 @@ function About(){return <article className="prose panel">
 <h2>Användning och granskning</h2><p>MedicinGuiden är ett svenskt utbildningsbibliotek för fiktiva fall. Verktygen är inte oberoende medicinskt granskade eller CE-märkta. Använd inte resultaten för diagnos, triage, behandling eller verklig journalföring. Vid akut fara, ring 112.</p>
 <p>Varje sida anger vilken teknisk källa som jämförts och visar vidare läsning där sådan finns. Jämförelse med forskningskod är ingen klinisk validering. Modellversioner, analysmetoder och lokala riktlinjer kan skilja sig. Mest använda är ett redaktionellt urval, vi mäter inte din användning.</p>
 <h2>Integritet</h2><p>Beräkningar utförs i webbläsaren. Skriv aldrig in identifierande uppgifter. Favoriter och historik lagrar bara verktygs-ID på enheten. Temat sparas separat. GitHub Pages hanterar vanliga webbserveranrop. Vi använder ingen spårning. Länkar till källor öppnar andra webbplatser. Urklipp, PDF och utskrifter hanteras av din enhet.</p>
-<h2>Offline och hemskärm</h2><p>Öppna sidan online först och låt den ladda klart. I Safari på iPhone eller iPad väljer du Dela och sedan Lägg till på hemskärmen. I Chrome väljer du Installera app eller Lägg till på startskärmen i menyn. Externa referenser kräver internet. Stäng alla öppna flikar och öppna igen online för att hämta en uppdatering.</p>
+<h2>Offline och hemskärm</h2><a className="link" href="#/app">Installera appen</a><p>Öppna sidan online först och låt den ladda klart. I Safari på iPhone eller iPad väljer du Dela och sedan Lägg till på hemskärmen. I Chrome väljer du Installera app eller Lägg till på startskärmen i menyn. Externa referenser kräver internet. Stäng alla öppna flikar och öppna igen online för att hämta en uppdatering.</p>
 <a className="link" href="https://github.com/subojhan8-rgb/MedCalc" rel="noreferrer">Källkod och versionshistorik <ArrowRight size={18}/></a></article>}
 createRoot(document.getElementById("root")!).render(<App/>)
-if(import.meta.env.PROD&&"serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>console.warn("Offlinefunktionen kunde inte aktiveras."))
+if(import.meta.env.PROD&&!native&&"serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>console.warn("Offlinefunktionen kunde inte aktiveras."))

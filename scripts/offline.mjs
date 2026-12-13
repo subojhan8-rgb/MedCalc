@@ -1,7 +1,8 @@
 import {readdirSync,readFileSync,writeFileSync} from "node:fs"
 import {createHash} from "node:crypto"
-import sharp from "sharp"
-for(const size of [192,512]) await sharp("public/icon.svg").resize(size).png().toFile("dist/icon-"+size+".png")
+import {icon} from "./icon.mjs"
+for(const size of [192,512]) writeFileSync("dist/icon-"+size+".png",await icon(size))
+writeFileSync("dist/maskable.png",await icon(512,0.68))
 const files = readdirSync('dist',{recursive:true,withFileTypes:true}).filter(x=>x.isFile() && x.name!=='sw.js').map(x=>'./'+x.parentPath.slice(5)+(x.parentPath==='dist'?'':'/')+x.name).sort()
 const hash=createHash('sha256')
 for (const file of files) hash.update(readFileSync('dist/'+file))

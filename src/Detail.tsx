@@ -1,3 +1,4 @@
+import {site,copyText,printNote} from "./platform"
 import {useState,type ReactNode} from "react"
 import {Copy,RotateCcw,Printer,FileDown,Link2,BookOpen,ClipboardCopy,Info,ChevronDown,ExternalLink} from "lucide-react"
 import {type Tool,display,journal,evaluate,fmt,specialties} from "./medical/model"
@@ -6,7 +7,7 @@ import {SymbolBox} from "./Art"
 export function Detail({t,favorite}:{t:Tool,favorite:ReactNode}){
 const [inputs,set]=useState<string[]>([]),[alts,convert]=useState<boolean[]>([]),[notice,say]=useState(""),[fallback,manual]=useState("")
 const {result:r,error,count,values}=evaluate(t,inputs,alts)
-const url=new URL("./",location.href).href+"#/"+t.id
+const url=site+"#/"+t.id
 function change(i:number,v:string){
  const inputsNext=inputs.slice();inputsNext[i]=v;set(inputsNext);say("");manual("")
 }
@@ -16,10 +17,11 @@ function unit(i:number){
  change(i,x===undefined?"":fmt(x/(next[i]?field.alt![1]:1),12))
 }
 async function copy(txt:string,msg:string){
- try{await navigator.clipboard.writeText(txt);say(msg);manual("")}
+ try{await copyText(txt);say(msg);manual("")}
  catch{manual(txt);say("Markera och kopiera texten nedan.")}
 }
 const note=r?journal(t,r):""
+async function printResult(){try{await printNote(note)}catch{say("Utskriften kunde inte slutföras på den här enheten.")}}
 return <>
 <div className="detailHeading flex items-center gap-4"><SymbolBox s={t.specialty} id={t.id}/><div><span className="eyebrow">{specialties[t.specialty]} · {t.kind}</span><h1>{t.title}</h1></div>{favorite}</div>
 <p className="intro">{t.desc} {t.context}</p>
@@ -60,7 +62,7 @@ return <div className="part" key={i}><span>{f.label}</span><strong>{v===undefine
 {r&&<details><summary>Journalunderlag <ChevronDown size={17}/></summary><p>{note}</p></details>}
 <div className="buttons"><button className="primary" disabled={!r} onClick={()=>copy(note,"Journalunderlaget kopierades.")}><ClipboardCopy/> Kopiera till journal</button>
 <button disabled={!r} onClick={()=>copy(t.title+" · "+display(r!)+" "+(r!.meaning??""),"Resultatet kopierades.")}><Copy/>Kopiera resultat</button>
-<div className="flex gap-2"><button disabled={!r} onClick={()=>window.print()}><Printer/>Skriv ut</button><button disabled={!r} onClick={()=>{say("Välj Spara som PDF i utskriftsdialogen.");window.print()}}><FileDown/>Spara PDF</button></div>
+<div className="flex gap-2"><button disabled={!r} onClick={()=>printResult()}><Printer/>Skriv ut</button><button disabled={!r} onClick={()=>{say("Välj Spara som PDF i utskriftsdialogen.");printResult()}}><FileDown/>Spara PDF</button></div>
 <button onClick={()=>copy(url,"Länken kopierades utan inmatade värden.")}><Link2/>Kopiera länk</button>
 </div>
 <p role="status">{notice}</p>{fallback&&<textarea readOnly aria-label="Text att kopiera" value={fallback} onFocus={e=>e.target.select()}/>}

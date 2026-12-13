@@ -1,15 +1,17 @@
 # Verktygsstatus
 
-77 interaktiva sidor för fiktiva övningsfall. Ingen är oberoende medicinskt granskad. Kryss betyder implementerad beräkning eller skala. Det innebär varken kliniskt godkännande eller att alla önskade fördjupningar finns.
+82 interaktiva sidor för fiktiva övningsfall. Ingen är oberoende medicinskt granskad. Kryss betyder implementerad beräkning eller skala. Det innebär varken kliniskt godkännande eller att alla önskade fördjupningar finns.
 
-226 rader i önskelistan. 66 implementerade, 12 delvis täckta, 148 återstår. TIMI-raden omfattar två verktyg. Strokerisk förekommer i två specialiteter och vissa blodgasdelar delar sida.
+226 rader i önskelistan. 66 implementerade, 14 delvis täckta, 146 återstår. TIMI-raden omfattar två verktyg. Strokerisk förekommer i två specialiteter och vissa blodgasdelar delar sida.
 
 ## Alla implementerade sidor
 
 | Verktyg | Specialitet | Typ | Teknisk källa |
 |---|---|---|---|
 | [A–a-gradient](https://subojhan8-rgb.github.io/MedCalc/#/aa-gradient) | Lungmedicin | Beräkning | [VitalDB · teknisk jämförelse · bed17b9](https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L5325) |
+| [Absolut GFR](https://subojhan8-rgb.github.io/MedCalc/#/absolut-gfr) | Njurmedicin | Beräkning | [egfr 2.0.0 · CRAN](https://github.com/cran/egfr/blob/2.0.0/R/helpers.R), [clinPK 0.13.0 · CRAN](https://github.com/cran/clinPK/blob/0.13.0/R/relative2absolute.R) |
 | [Adrogué–Madias](https://subojhan8-rgb.github.io/MedCalc/#/adrogue) | Njurmedicin | Beräkning | [Heval · 539b7e8 · teknisk jämförelse](https://github.com/radioxoma/heval/blob/539b7e8fb13bac5f64ae7bd550fc85d21d2a55d4/heval/human.py) |
+| [Albumin/kreatinin-kvot](https://subojhan8-rgb.github.io/MedCalc/#/uacr) | Njurmedicin | Beräkning | [nephro 1.5 · CRAN](https://github.com/cran/nephro/blob/1.5/R/nephro.R) |
 | [Albuminkorrigerat anjongap](https://subojhan8-rgb.github.io/MedCalc/#/anjongap-albumin) | Blodgas | Beräkning | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/albumin_corrected_anion.py) |
 | [Anjongap](https://subojhan8-rgb.github.io/MedCalc/#/anjongap) | Blodgas | Beräkning | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/anion_gap.py), [VitalDB · teknisk jämförelse · bed17b9](https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L4188) |
 | [APACHE II](https://subojhan8-rgb.github.io/MedCalc/#/apache-ii) | Akutmedicin | Bedömningsskala | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/apache_ii.py), [VitalDB · teknisk jämförelse · bed17b9](https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L4942) |
@@ -35,6 +37,7 @@
 | [Delta Ratio](https://subojhan8-rgb.github.io/MedCalc/#/delta-ratio) | Blodgas | Beräkning | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/delta_ratio.py), [VitalDB · teknisk jämförelse · bed17b9](https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L5269) |
 | [EDACS](https://subojhan8-rgb.github.io/MedCalc/#/edacs) | Kardiologi | Riskmodell | [RiskScorescvd 0.2.0 · CRAN](https://github.com/cran/RiskScorescvd/blob/0.2.0/R/03_EDACS_func.R) |
 | [Effektiv osmolalitet](https://subojhan8-rgb.github.io/MedCalc/#/tonicitet) | Endokrinologi | Beräkning | [Heval · 539b7e8 · teknisk jämförelse](https://github.com/radioxoma/heval/blob/539b7e8fb13bac5f64ae7bd550fc85d21d2a55d4/heval/abg.py) |
+| [eGFR · Kreatinin och cystatin C](https://subojhan8-rgb.github.io/MedCalc/#/ckd-epi-kombinerad) | Njurmedicin | Beräkning | [egfr 2.0.0 · CRAN](https://github.com/cran/egfr/blob/2.0.0/R/ckd-epi.R), [nephro 1.5 · CRAN](https://github.com/cran/nephro/blob/1.5/R/nephro.R) |
 | [eGFR (CKD-EPI)](https://subojhan8-rgb.github.io/MedCalc/#/ckd-epi) | Njurmedicin | Beräkning | [nephro 1.5 · CRAN](https://github.com/cran/nephro/blob/1.5/R/nephro.R), [clinPK 0.13.0 · CRAN](https://github.com/cran/clinPK/blob/0.13.0/R/calc_egfr.R), [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/ckd-epi_2021_creatinine.py) |
 | [FENa](https://subojhan8-rgb.github.io/MedCalc/#/fena) | Njurmedicin | Beräkning | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/compute_fena.py) |
 | [FeverPAIN](https://subojhan8-rgb.github.io/MedCalc/#/feverpain) | Infektionsmedicin | Screening | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/feverpain.py) |
@@ -54,6 +57,7 @@
 | [Killip-klassifikation](https://subojhan8-rgb.github.io/MedCalc/#/killip) | Kardiologi | Klassifikation | [VitalDB · teknisk jämförelse · bed17b9](https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L4714) |
 | [Korrigerat kalcium](https://subojhan8-rgb.github.io/MedCalc/#/kalcium) | Njurmedicin | Beräkning | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/calcium_correction.py) |
 | [Korrigerat natrium](https://subojhan8-rgb.github.io/MedCalc/#/natrium) | Njurmedicin | Beräkning | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/sodium_correction_hyperglycemia.py) |
+| [Kronisk njursjukdom · G-stadium](https://subojhan8-rgb.github.io/MedCalc/#/ckd) | Njurmedicin | Klassifikation | [egfr 2.0.0 · CRAN](https://github.com/cran/egfr/blob/2.0.0/R/helpers.R), [epocakir · KDIGO 2012](https://github.com/alwinw/epocakir/blob/45377a58e1b05ed84734262eee1b3219d408dfab/R/ckd.R#L621) |
 | [Lund–Malmö reviderad](https://subojhan8-rgb.github.io/MedCalc/#/lund-malmo) | Njurmedicin | Beräkning | [clinPK 0.13.0 · CRAN](https://github.com/cran/clinPK/blob/0.13.0/R/calc_egfr.R) |
 | [MAP](https://subojhan8-rgb.github.io/MedCalc/#/map) | Kardiologi | Beräkning | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/mean_arterial_pressure.py), [Heval · 539b7e8 · teknisk jämförelse](https://github.com/radioxoma/heval/blob/539b7e8fb13bac5f64ae7bd550fc85d21d2a55d4/heval/human.py) |
 | [McIsaac Score](https://subojhan8-rgb.github.io/MedCalc/#/mcisaac) | Infektionsmedicin | Screening | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/centor_score.py), [VitalDB · teknisk jämförelse · bed17b9](https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L2651) |
@@ -66,6 +70,7 @@
 | [PaO₂/FiO₂-kvot](https://subojhan8-rgb.github.io/MedCalc/#/pf-kvot) | Lungmedicin | Beräkning | [Heval · 539b7e8 · teknisk jämförelse](https://github.com/radioxoma/heval/blob/539b7e8fb13bac5f64ae7bd550fc85d21d2a55d4/heval/abg.py), [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/sofa.py) |
 | [PERC](https://subojhan8-rgb.github.io/MedCalc/#/perc) | Lungmedicin | Screening | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/perc_rule.py), [VitalDB · teknisk jämförelse · bed17b9](https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L3097) |
 | [PEWS · Brighton](https://subojhan8-rgb.github.io/MedCalc/#/pews) | Pediatrik | Bedömningsskala | [Caliper · teknisk jämförelse · cff87f5](https://github.com/NahButch/caliper-mcp/blob/cff87f56bb272bbca0316c9007d0c03ee3e0f4a3/src/scores/pews.rs) |
+| [Protein/kreatinin-kvot](https://subojhan8-rgb.github.io/MedCalc/#/upcr) | Njurmedicin | Beräkning | [nephro 1.5 · CRAN](https://github.com/cran/nephro/blob/1.5/R/nephro.R) |
 | [PSI](https://subojhan8-rgb.github.io/MedCalc/#/psi) | Lungmedicin | Riskmodell | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/psi_score.py), [VitalDB · teknisk jämförelse · bed17b9](https://github.com/vitaldb/medcalc/blob/bed17b93acb83246ad86e6338ebea23e95480ec7/medcalc/calculator.py#L4042) |
 | [qSOFA](https://subojhan8-rgb.github.io/MedCalc/#/qsofa) | Akutmedicin | Screening | [SepsisScores · SOFAs](https://github.com/michaelwoodworth/SepsisScores/blob/5588161bec5f5e3a2e0a042d5b04151a22fab583/R/SOFAs.R#L109), [Caliper · teknisk jämförelse · cff87f5](https://github.com/NahButch/caliper-mcp/blob/cff87f56bb272bbca0316c9007d0c03ee3e0f4a3/src/scores/qsofa.rs) |
 | [QTc enligt Bazett](https://subojhan8-rgb.github.io/MedCalc/#/qtc-bazett) | Kardiologi | Beräkning | [MedCalc-Bench Verified · 8015921](https://github.com/nikhilk7153/MedCalc-Bench-Verified/blob/801592132bfd833f049b517a4e013e00a5fc40fa/calculator_implementations/qt_calculator_bazett.py) |
@@ -88,7 +93,7 @@
 
 ## Tillkommande verktyg
 
-[ARISCAT](https://subojhan8-rgb.github.io/MedCalc/#/ariscat), [CDAI vid RA](https://subojhan8-rgb.github.io/MedCalc/#/cdai-ra), [QTc enligt Hodges](https://subojhan8-rgb.github.io/MedCalc/#/qtc-hodges), [QTc enligt Rautaharju](https://subojhan8-rgb.github.io/MedCalc/#/qtc-rautaharju), [SDAI](https://subojhan8-rgb.github.io/MedCalc/#/sdai)
+[Absolut GFR](https://subojhan8-rgb.github.io/MedCalc/#/absolut-gfr), [ARISCAT](https://subojhan8-rgb.github.io/MedCalc/#/ariscat), [CDAI vid RA](https://subojhan8-rgb.github.io/MedCalc/#/cdai-ra), [eGFR · Kreatinin och cystatin C](https://subojhan8-rgb.github.io/MedCalc/#/ckd-epi-kombinerad), [QTc enligt Hodges](https://subojhan8-rgb.github.io/MedCalc/#/qtc-hodges), [QTc enligt Rautaharju](https://subojhan8-rgb.github.io/MedCalc/#/qtc-rautaharju), [SDAI](https://subojhan8-rgb.github.io/MedCalc/#/sdai)
 
 ## Kardiologi
 
@@ -195,7 +200,7 @@
 - [x] Cockcroft-Gault — [Cockcroft–Gault](https://subojhan8-rgb.github.io/MedCalc/#/cockcroft-gault)
 - [ ] Kreatininclearance — Källkontroll, rättighetsbedömning och implementation återstår
 - [x] KDIGO-kriterier för akut njurskada — [KDIGO · Akut njurskada](https://subojhan8-rgb.github.io/MedCalc/#/kdigo-aki)
-- [ ] Stadieindelning av kronisk njursjukdom — Källkontroll, rättighetsbedömning och implementation återstår
+- [ ] Stadieindelning av kronisk njursjukdom — Delvis. G-stadium. Fullständig CGA-bedömning återstår. [Kronisk njursjukdom · G-stadium](https://subojhan8-rgb.github.io/MedCalc/#/ckd)
 - [x] FENa — [FENa](https://subojhan8-rgb.github.io/MedCalc/#/fena)
 - [ ] FEUrea — Källkontroll, rättighetsbedömning och implementation återstår
 - [x] Anjongap — [Anjongap](https://subojhan8-rgb.github.io/MedCalc/#/anjongap)
@@ -206,7 +211,7 @@
 - [x] Fritt vattenunderskott — [Fritt vattenunderskott](https://subojhan8-rgb.github.io/MedCalc/#/vatten)
 - [x] Adrogué–Madias-formeln — [Adrogué–Madias](https://subojhan8-rgb.github.io/MedCalc/#/adrogue)
 - [x] Korrigerat kalcium — [Korrigerat kalcium](https://subojhan8-rgb.github.io/MedCalc/#/kalcium)
-- [ ] Proteinuri- och albuminuriklassifikation — Källkontroll, rättighetsbedömning och implementation återstår
+- [ ] Proteinuri- och albuminuriklassifikation — Delvis. Kvoterna beräknas. Klassifikation återstår. [Albumin/kreatinin-kvot](https://subojhan8-rgb.github.io/MedCalc/#/uacr) och [Protein/kreatinin-kvot](https://subojhan8-rgb.github.io/MedCalc/#/upcr)
 
 ## Blodgas och syra–bas
 
