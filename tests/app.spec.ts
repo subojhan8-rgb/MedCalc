@@ -252,3 +252,19 @@ test("Fristående appvy och navigering vid telefonbredd", async ({ page }) => {
     );
   }
 });
+test("Tryckytor och tillgänglighet på liten hemskärm", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "standalone", { value: true }),
+  );
+  await page.goto("/");
+  const all = page.locator(".tabline .link");
+  await expect(all).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(result.violations.map((v) => [v.id, v.nodes[0].target])).toEqual([]);
+  await all.click();
+  await expect(page.locator("main h1")).toHaveText("Alla kalkylatorer A–Ö");
+});

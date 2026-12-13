@@ -351,6 +351,7 @@ kbd {
   text-underline-offset: 4px;
 }
 .tabline .link {
+  min-height: 32px;
   margin-bottom: 17px;
 }
 .cards {
@@ -963,7 +964,9 @@ textarea {
   .tabline .link {
     position: absolute;
     right: 0;
-    top: 0;
+    top: -8px;
+    min-height: 40px;
+    margin-bottom: 0;
     font-size: 13px;
   }
   .tabs {
@@ -983,6 +986,8 @@ textarea {
   }
   .tabs button:first-child {
     grid-column: span 2;
+    max-width: calc(100% - 84px);
+    text-align: left;
     justify-content: start;
     padding: 0 0 10px;
     font-size: clamp(14px, 4.3vw, 17px);
