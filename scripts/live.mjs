@@ -13,6 +13,6 @@ await page.waitForURL("**/#/bmi")
 await page.reload()
 await page.locator("#field0").fill("81")
 await page.locator("#field1").fill("180")
-await page.getByText("25 kg/m²",{exact:true}).waitFor()
+await page.locator(".summary").getByText("25 kg/m²",{exact:true}).waitFor()
 console.log("Anonym kontroll godkänd",url.href)
-}finally{await browser.close()}
+}catch(err){console.error("::error::"+err.message.split("\n")[0]);throw err}finally{await browser.close()}
